@@ -1,0 +1,70 @@
+<div style="display:flex;">
+
+  <!-- 🧱 SIDEBAR -->
+  <div style="width:200px; padding:15px; background:#f5f5f5;">
+
+    <h3>Filters</h3>
+
+    <!-- CATEGORY -->
+    <p>Category</p>
+   <select [(ngModel)]="selectedCategory" (change)="changeCategory(selectedCategory)">
+  <option value="smartphones">📱 Phones</option>
+  <option value="laptops">💻 Laptops</option>
+</select>
+    <!-- PRICE -->
+    <p>Max Price</p>
+    <input type="number" [(ngModel)]="maxPrice">
+
+    <!-- RATING -->
+    <p>Min Rating</p>
+    <input type="number" [(ngModel)]="minRating">
+
+  </div>
+
+  <!-- 🛍 PRODUCTS -->
+  <div style="flex:1;">
+
+    <!-- CART -->
+    <div 
+      style="text-align:right; padding:10px; cursor:pointer;"
+      (click)="goToCart()">
+      🛒 {{ cartCount }}
+    </div>
+
+    <input [(ngModel)]="searchText" placeholder="Search..." />
+
+    <div class="products-container">
+
+      <div class="product-card" *ngFor="let product of products">
+
+        <div *ngIf="
+          product.title.toLowerCase().includes(searchText.toLowerCase()) &&
+          (selectedCategory === '' || product.category === selectedCategory) &&
+          product.price <= maxPrice &&
+          product.rating >= minRating
+        ">
+
+          <img 
+            [src]="product.thumbnail" 
+            (click)="goToDetails(product.id)"
+          >
+
+          <div class="product-info">
+            <h3>{{ product.title }}</h3>
+
+            <p>{{ product.price }}$</p>
+
+            <p>⭐ {{ getStars(product.rating) }}</p>
+
+            <button (click)="addToCart(product)">Add to Cart</button>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

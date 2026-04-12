@@ -1,0 +1,100 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  background: #f3f4f6;
+}
+
+/* HEADER */
+h2 {
+  text-align: center;
+  margin-top: 10px;
+}
+
+/* SEARCH */
+input {
+  display: block;
+  margin: 20px auto;
+  padding: 12px 15px;
+  width: 300px;
+  border-radius: 25px;
+  border: none;
+  outline: none;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* CATEGORY BUTTONS */
+.category-buttons {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.category-buttons button {
+  margin: 0 10px;
+  padding: 10px 20px;
+  border-radius: 20px;
+  border: none;
+  background: #e5e7eb;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.category-buttons button:hover {
+  background: #d1d5db;
+}
+
+.category-buttons .active {
+  background: #111827;
+  color: white;
+}
+
+/* GRID */
+.products-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 25px;
+  padding: 20px;
+}
+
+/* CARD */
+.product-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+  transition: 0.3s;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+}
+
+/* IMAGE */
+.product-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  background: #f9fafb;
+}
+
+/* INFO */
+.product-info {
+  padding: 15px;
+}
+
+.product-info h3 {
+  font-size: 15px;
+  height: 40px;
+  overflow: hidden;
+}
+
+.price {
+  font-weight: bold;
+  color: #111827;
+  margin-top: 8px;
+}
+
+.category {
+  font-size: 12px;
+  color: gray;
+}

@@ -1,0 +1,26 @@
+<div *ngIf="product">
+
+  <button (click)="goBack()">⬅ Back</button>
+
+  <h2>{{ product.title }}</h2>
+
+  <div style="text-align:center; margin: 20px 0;">
+    
+    <button (click)="prevImage()">⬅</button>
+
+    <img 
+      [src]="product.images[currentImage]" 
+      width="300"
+      style="margin: 0 15px;"
+    >
+
+    <button (click)="nextImage()">➡</button>
+
+  </div>
+
+  <p>💰 {{ product.price }}$</p>
+  <p>⭐ Rating: {{ getStars(product.rating) }}</p>
+
+  <p>{{ product.description }}</p>
+
+</div>

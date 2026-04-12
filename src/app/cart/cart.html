@@ -1,0 +1,23 @@
+<h2 style="text-align:center;">🛒 Cart</h2>
+
+<div *ngFor="let item of cart; let i = index" 
+     style="padding:15px; border-bottom:1px solid #ccc; display:flex; align-items:center; justify-content:space-between;">
+
+  <div style="display:flex; align-items:center; gap:15px;">
+    <img [src]="item.thumbnail" width="80">
+
+    <div>
+      <p><strong>{{ item.title }}</strong></p>
+      <p>💰 {{ item.price }}$</p>
+    </div>
+  </div>
+
+  <!-- ❌ REMOVE -->
+  <button (click)="removeItem(i)">❌</button>
+
+</div>
+
+<!-- 💰 TOTAL -->
+<h3 style="text-align:center; margin-top:20px;">
+  Total: {{ total }} $
+</h3>
