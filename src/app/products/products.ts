@@ -8,15 +8,13 @@ import { Router } from '@angular/router';
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './products.html',
+  styleUrls: ['./products.css']   // ❗ ძალიან მნიშვნელოვანია
 })
 export class Products implements OnInit {
 
   products: any[] = [];
   searchText: string = '';
-
   selectedCategory: string = '';
-  maxPrice: number = 5000;
-  minRating: number = 0;
 
   cartCount: number = 0;
   cart: any[] = [];
@@ -27,12 +25,13 @@ export class Products implements OnInit {
   ) {}
 
   ngOnInit() {
-    fetch(`https://dummyjson.com/products/category/smartphones`)
-      .then(res => res.json())
-      .then(data => {
-        this.products = data.products;
-        this.cdr.detectChanges();
-      });
+    Promise.all([
+      fetch('https://dummyjson.com/products/category/smartphones').then(res => res.json()),
+      fetch('https://dummyjson.com/products/category/laptops').then(res => res.json())
+    ]).then(([phones, laptops]) => {
+      this.products = [...phones.products, ...laptops.products];
+      this.cdr.detectChanges();
+    });
 
     const savedCart = localStorage.getItem('cart');
     if (savedCart) {
@@ -45,14 +44,18 @@ export class Products implements OnInit {
     this.router.navigate(['/product', id]);
   }
 
+  goToCart() {
+    this.router.navigate(['/cart']);
+  }
+
+  goToRegister() {
+    this.router.navigate(['/register']);
+  }
+
   addToCart(product: any) {
     this.cart.push(product);
     this.cartCount++;
     localStorage.setItem('cart', JSON.stringify(this.cart));
-  }
-
-  goToCart() {
-    this.router.navigate(['/cart']);
   }
 
   getStars(rating: number): string {

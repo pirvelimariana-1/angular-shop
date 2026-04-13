@@ -1,23 +1,60 @@
 <h2 style="text-align:center;">🛒 Cart</h2>
 
+<!-- ❗ EMPTY CART -->
+<div *ngIf="cart.length === 0" style="text-align:center; margin-top:50px;">
+  <h2>Your cart is empty 🛒</h2>
+</div>
+
+<!-- 🛍 ITEMS -->
 <div *ngFor="let item of cart; let i = index" 
-     style="padding:15px; border-bottom:1px solid #ccc; display:flex; align-items:center; justify-content:space-between;">
+     style="border:1px solid #ddd; border-radius:12px; padding:15px; margin:15px; display:flex; justify-content:space-between; align-items:center; background:white;">
 
-  <div style="display:flex; align-items:center; gap:15px;">
-    <img [src]="item.thumbnail" width="80">
+  <!-- LEFT -->
+  <div style="display:flex; gap:15px; align-items:center;">
+    
+    <!-- IMAGE -->
+    <img [src]="item.thumbnail" width="100" style="border-radius:10px;">
 
+    <!-- INFO -->
     <div>
-      <p><strong>{{ item.title }}</strong></p>
+      <h3>{{ item.title }}</h3>
+
       <p>💰 {{ item.price }}$</p>
+
+      <p>📦 Stock: {{ item.stock }}</p>
+
+      <p>⭐ {{ getStars(item.rating) }}</p>
+
+      <!-- REVIEWS -->
+      <p>💬 Reviews: {{ item.reviews?.length || 0 }}</p>
     </div>
+
   </div>
 
-  <!-- ❌ REMOVE -->
-  <button (click)="removeItem(i)">❌</button>
+  <!-- RIGHT -->
+  <div style="text-align:center;">
+
+    <!-- ➕➖ -->
+    <div style="margin-bottom:10px;">
+      <button (click)="decrease(item)">➖</button>
+
+      <span style="margin:0 10px; font-weight:bold;">
+        {{ item.quantity }}
+      </span>
+
+      <button (click)="increase(item)">➕</button>
+    </div>
+
+    <!-- ❌ REMOVE -->
+    <button (click)="removeItem(i)" style="background:red;">
+      ❌ Remove
+    </button>
+
+  </div>
 
 </div>
 
 <!-- 💰 TOTAL -->
-<h3 style="text-align:center; margin-top:20px;">
-  Total: {{ total }} $
-</h3>
+<div *ngIf="cart.length > 0" style="text-align:center; margin-top:20px;">
+  <h2>Total: {{ total }}$</h2>
+</div>

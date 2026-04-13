@@ -1,66 +1,56 @@
-<div style="display:flex;">
+<!-- TOP BAR -->
+<div class="top-bar">
+  Free delivery throughout Georgia
+</div>
 
-  <!-- 🧱 SIDEBAR -->
-  <div style="width:200px; padding:15px; background:#f5f5f5;">
+<!-- HEADER -->
+<div class="main-header">
 
-    <h3>Filters</h3>
+  <div class="logo">🛍 MyShop</div>
 
-    <!-- CATEGORY -->
-    <p>Category</p>
-   <select [(ngModel)]="selectedCategory" (change)="changeCategory(selectedCategory)">
-  <option value="smartphones">📱 Phones</option>
-  <option value="laptops">💻 Laptops</option>
-</select>
-    <!-- PRICE -->
-    <p>Max Price</p>
-    <input type="number" [(ngModel)]="maxPrice">
-
-    <!-- RATING -->
-    <p>Min Rating</p>
-    <input type="number" [(ngModel)]="minRating">
-
+  <div class="search-container">
+    <input [(ngModel)]="searchText" placeholder="Search for products">
+    <button>Search</button>
   </div>
 
-  <!-- 🛍 PRODUCTS -->
-  <div style="flex:1;">
+  <div class="header-right">
+    <div class="contact">📞 77777</div>
+    <div class="link" (click)="goToRegister()">👤 Login</div>
+    <div class="cart" (click)="goToCart()">🛒 {{ cartCount }}</div>
+  </div>
 
-    <!-- CART -->
-    <div 
-      style="text-align:right; padding:10px; cursor:pointer;"
-      (click)="goToCart()">
-      🛒 {{ cartCount }}
-    </div>
+</div>
 
-    <input [(ngModel)]="searchText" placeholder="Search..." />
+<!-- TITLE -->
+<h3 style="text-align:center; margin-top:10px;">
+  Mini E-commerce App (Angular)
+</h3>
 
-    <div class="products-container">
+<!-- CATEGORY -->
+<div class="category-bar">
+  <span (click)="selectedCategory=''">All</span>
+  <span (click)="selectedCategory='smartphones'">📱 Phones</span>
+  <span (click)="selectedCategory='laptops'">💻 Laptops</span>
+</div>
 
-      <div class="product-card" *ngFor="let product of products">
+<!-- PRODUCTS -->
+<div class="products-container">
 
-        <div *ngIf="
-          product.title.toLowerCase().includes(searchText.toLowerCase()) &&
-          (selectedCategory === '' || product.category === selectedCategory) &&
-          product.price <= maxPrice &&
-          product.rating >= minRating
-        ">
+  <div *ngFor="let product of products">
 
-          <img 
-            [src]="product.thumbnail" 
-            (click)="goToDetails(product.id)"
-          >
+    <div class="product-card" *ngIf="
+      product.title.toLowerCase().includes(searchText.toLowerCase()) &&
+      (selectedCategory === '' || product.category === selectedCategory)
+    ">
 
-          <div class="product-info">
-            <h3>{{ product.title }}</h3>
+      <img [src]="product.thumbnail" (click)="goToDetails(product.id)">
 
-            <p>{{ product.price }}$</p>
+      <div class="product-info">
+        <h3>{{ product.title }}</h3>
+        <p class="price">{{ product.price }}$</p>
+        <p>⭐ {{ getStars(product.rating) }}</p>
 
-            <p>⭐ {{ getStars(product.rating) }}</p>
-
-            <button (click)="addToCart(product)">Add to Cart</button>
-          </div>
-
-        </div>
-
+        <button (click)="addToCart(product)">Add to Cart</button>
       </div>
 
     </div>

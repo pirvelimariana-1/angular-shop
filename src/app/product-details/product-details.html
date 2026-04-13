@@ -4,6 +4,7 @@
 
   <h2>{{ product.title }}</h2>
 
+  <!-- 🖼️ IMAGE SLIDER -->
   <div style="text-align:center; margin: 20px 0;">
     
     <button (click)="prevImage()">⬅</button>
@@ -18,9 +19,73 @@
 
   </div>
 
-  <p>💰 {{ product.price }}$</p>
-  <p>⭐ Rating: {{ getStars(product.rating) }}</p>
+  <!-- 📦 BASIC INFO -->
+  <p><strong>💰 Price:</strong> {{ product.price }}$</p>
+  <p><strong>🏷 Brand:</strong> {{ product.brand }}</p>
+  <p><strong>📦 Stock:</strong> {{ product.stock }}</p>
+  <p><strong>📅 Release:</strong> 2024</p>
 
-  <p>{{ product.description }}</p>
+  <!-- ⭐ RATING -->
+  <p>⭐ {{ getStars(product.rating) }}</p>
+
+  <!-- 🛒 -->
+  <button (click)="addToCart(product)">Add to Cart</button>
+
+  <!-- ⭐ RATE BUTTON -->
+  <button (click)="rateProduct()">⭐ Rate</button>
+
+  <!-- 📑 TABS -->
+  <div style="margin-top:20px;">
+
+    <button (click)="activeTab = 'details'">Details</button>
+    <button (click)="activeTab = 'reviews'">Reviews</button>
+
+  </div>
+
+  <!-- DETAILS -->
+  <div *ngIf="activeTab === 'details'">
+    <p>{{ product.description }}</p>
+  </div>
+
+  <!-- REVIEWS -->
+  <div *ngIf="activeTab === 'reviews'">
+
+    <div *ngFor="let r of reviews">
+      <p><strong>{{ r.name }}</strong></p>
+      <p>{{ getStars(r.rating) }}</p>
+      <hr>
+    </div>
+
+  </div>
+
+</div>
+<!-- ⭐ MODAL -->
+<div *ngIf="showModal" 
+     style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); display:flex; justify-content:center; align-items:center;">
+
+  <div style="background:white; padding:20px; border-radius:10px; width:300px;">
+
+    <h3>Rate Product</h3>
+
+    <!-- ⭐ RATING -->
+    <p>Rating:</p>
+    <select [(ngModel)]="newRating">
+      <option [value]="1">⭐</option>
+      <option [value]="2">⭐⭐</option>
+      <option [value]="3">⭐⭐⭐</option>
+      <option [value]="4">⭐⭐⭐⭐</option>
+      <option [value]="5">⭐⭐⭐⭐⭐</option>
+    </select>
+
+    <!-- 👤 NAME -->
+    <p>Name:</p>
+    <input [(ngModel)]="newName" placeholder="Your name">
+
+    <br><br>
+
+    <!-- BUTTON -->
+    <button (click)="submitReview()">OK</button>
+
+  </div>
 
 </div>
